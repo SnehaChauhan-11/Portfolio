@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { HERO_TYPING_STATEMENTS } from "../data/portfolioData";
-import { Sparkles, FileText, Wand2, Play, CheckCircle, ExternalLink } from "lucide-react";
+import { FileText, Wand2, ExternalLink } from "lucide-react";
 import { IndiaFutureAILogo } from "./IndiaFutureAILogo";
+import { SparkleRain } from "./SparkleRain";
+import { VirtualPortrait } from "./VirtualPortrait";
 
 interface HeroProps {
   onOpenResume: () => void;
@@ -9,6 +11,7 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenPromptStudio }) => {
+  const heroSectionRef = useRef<HTMLElement | null>(null);
   const [statementIndex, setStatementIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -49,7 +52,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenPromptStudio }) 
   ];
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden bg-slate-950">
+    <section
+      ref={heroSectionRef}
+      className="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden bg-slate-950"
+    >
       {/* Background Animated Collage (Slightly Blurred) */}
       <div className="absolute inset-0 z-0 opacity-20 pointer-events-none overflow-hidden">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 transform -rotate-2 scale-105 filter blur-xs animate-pulse">
@@ -72,54 +78,22 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onOpenPromptStudio }) 
         <div className="absolute inset-0 bg-radial from-transparent via-slate-950/80 to-slate-950"></div>
       </div>
 
+      {/* Subtle Ambient Color Atmosphere */}
+      <div className="absolute inset-0 z-[1] pointer-events-none bg-[radial-gradient(ellipse_55%_45%_at_25%_45%,rgba(34,211,238,0.12),transparent_70%),radial-gradient(ellipse_45%_45%_at_78%_30%,rgba(129,140,248,0.1),transparent_70%),radial-gradient(ellipse_35%_35%_at_58%_82%,rgba(251,191,36,0.06),transparent_70%)]"></div>
+
+      {/* Sprinkling Sparkle Rain Background */}
+      <SparkleRain />
+
       {/* Grid Tech Lines */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#0f172a15_1px,transparent_1px),linear-gradient(to_bottom,#0f172a15_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none"></div>
+      <div className="absolute inset-0 z-[2] bg-[linear-gradient(to_right,#0f172a15_1px,transparent_1px),linear-gradient(to_bottom,#0f172a15_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none"></div>
 
       {/* Hero Content Container */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
-          {/* Left Side: Profile Image with Circular Frame and Subtle Blue Glow */}
+          {/* Left Side: Interactive Virtual Portrait with Subtle Facial/Head Gesture Motion */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center">
-            <div className="relative group">
-              {/* Pulsing Glowing Background Ring */}
-              <div className="absolute -inset-1.5 rounded-full bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-500 opacity-75 blur-md group-hover:opacity-100 group-hover:blur-lg transition duration-500 animate-pulse"></div>
-
-              {/* Inner Decorative Tech Rings */}
-              <div className="absolute -inset-4 rounded-full border border-cyan-500/30 border-dashed animate-[spin_20s_linear_infinite] pointer-events-none"></div>
-              <div className="absolute -inset-8 rounded-full border border-blue-500/20 border-dotted animate-[spin_35s_linear_infinite_reverse] pointer-events-none"></div>
-
-              {/* Profile Image Container */}
-              <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full overflow-hidden border-2 border-cyan-400/80 shadow-2xl shadow-cyan-500/30 bg-slate-900">
-                <img
-                  src="https://i.ibb.co/zKtBLYL/Gemini-Generated-Image-b3s1erb3s1erb3s1.png"
-                  alt="Sneha Chauhan - AI Content Creator"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-center filter brightness-105 contrast-105 group-hover:scale-105 transition-transform duration-500"
-                />
-                
-                {/* Subtle Blue Glow Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-cyan-500/10 pointer-events-none"></div>
-              </div>
-
-              {/* Floating Badge 1: Verified AI Director */}
-              <div className="absolute -bottom-2 -right-2 bg-slate-900/90 backdrop-blur-md border border-cyan-500/40 rounded-2xl px-3.5 py-2 flex items-center gap-2 shadow-xl shadow-cyan-950/50">
-                <Sparkles className="w-4 h-4 text-cyan-400" />
-                <div className="flex flex-col text-left">
-                  <span className="text-[11px] font-bold text-white leading-tight">AI Studio Director</span>
-                  <span className="text-[9px] text-cyan-300 font-mono">100% GenAI Visuals</span>
-                </div>
-              </div>
-
-              {/* Floating Badge 2: Prompt Master */}
-              <div className="absolute top-4 -left-4 bg-slate-900/90 backdrop-blur-md border border-blue-500/40 rounded-2xl px-3.5 py-2 flex items-center gap-2 shadow-xl shadow-blue-950/50 hidden sm:flex">
-                <CheckCircle className="w-4 h-4 text-blue-400" />
-                <div className="flex flex-col text-left">
-                  <span className="text-[11px] font-bold text-white leading-tight">Character Consistency</span>
-                  <span className="text-[9px] text-blue-300 font-mono">Runway / Veo / MJ v6</span>
-                </div>
-              </div>
-            </div>
+            <VirtualPortrait sectionRef={heroSectionRef} />
           </div>
 
           {/* Right Side: Title, Bullets, Typing Effect, Actions */}

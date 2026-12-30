@@ -36,3 +36,103 @@
   scrollbar-width: none;
 }
 
+@keyframes portrait-gesture {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+    filter: brightness(1.05) contrast(1.06) saturate(1.06);
+  }
+  25% {
+    transform: translate3d(1.5px, -1.5px, 0) scale(1.012);
+    filter: brightness(1.09) contrast(1.07) saturate(1.1);
+  }
+  50% {
+    transform: translate3d(0px, -2.5px, 0) scale(1.02);
+    filter: brightness(1.06) contrast(1.06) saturate(1.08);
+  }
+  75% {
+    transform: translate3d(-1.5px, -1px, 0) scale(1.01);
+    filter: brightness(1.08) contrast(1.07) saturate(1.09);
+  }
+}
+
+@keyframes portrait-halo {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.98) rotate(0deg);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.04) rotate(8deg);
+  }
+}
+
+@keyframes virtual-sheen {
+  0% {
+    transform: translateX(-100%) rotate(14deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.7;
+  }
+  42% {
+    transform: translateX(420%) rotate(14deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(420%) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle-soft {
+  0%, 100% {
+    opacity: 0.1;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes nebula-drift {
+  0%, 100% {
+    transform: scale(0.96) rotate(0deg);
+    opacity: 0.62;
+  }
+  50% {
+    transform: scale(1.06) rotate(12deg);
+    opacity: 0.85;
+  }
+}
+
+.animate-portrait-gesture {
+  animation: portrait-gesture 9s ease-in-out infinite;
+}
+
+.animate-portrait-halo {
+  animation: portrait-halo 6.5s ease-in-out infinite;
+}
+
+.animate-virtual-sheen {
+  animation: virtual-sheen 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-twinkle-soft {
+  animation: twinkle-soft 3.8s ease-in-out infinite;
+}
+
+.animate-nebula-drift {
+  animation: nebula-drift 15s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-portrait-gesture,
+  .animate-portrait-halo,
+  .animate-virtual-sheen,
+  .animate-twinkle-soft,
+  .animate-nebula-drift {
+    animation: none;
+  }
+}
+
